@@ -1,0 +1,51 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Sheerline",
+		"description": "Award-style WordPress block theme + plugin for an exterior-cleaning company: WebGL squeegee hero, scroll-driven pressure-wash reveal, instant quote with crew capacity.",
+		"author": "Axelink Systems"
+	},
+	"landingPage": "/",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"features": {
+		"networking": true
+	},
+	"login": true,
+	"steps": [
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "git:directory",
+				"url": "https://github.com/mkhizerkhan208/sheerline-wordpress",
+				"ref": "main",
+				"refType": "branch",
+				"path": "plugin/sheerline-core"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "sheerline-core"
+			}
+		},
+		{
+			"step": "installTheme",
+			"themeData": {
+				"resource": "git:directory",
+				"url": "https://github.com/mkhizerkhan208/sheerline-wordpress",
+				"ref": "main",
+				"refType": "branch",
+				"path": "theme/sheerline"
+			},
+			"options": {
+				"activate": true,
+				"targetFolderName": "sheerline"
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; sheerline_seed_demo();"
+		}
+	]
+}

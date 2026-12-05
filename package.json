@@ -1,0 +1,13 @@
+{
+  "name": "sheerline-wordpress",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sheerline \u2014 premium WordPress block theme + plugin for an exterior-cleaning company (showcase).",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "start": "wp-playground-cli server --port 9404 --mount-dir plugin/sheerline-core /wordpress/wp-content/plugins/sheerline-core --mount-dir theme/sheerline /wordpress/wp-content/themes/sheerline --blueprint blueprint.json --login"
+  },
+  "devDependencies": {
+    "@wp-playground/cli": "^3.1.66"
+  }
+}
