@@ -1,6 +1,6 @@
-<div id="demo-note" role="note" style="position:fixed;left:16px;bottom:16px;z-index:99990;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:999px;background:rgba(11,20,24,.86);color:#eaf2f3;font:500 12.5px/1.2 'Inter Tight',system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 8px 30px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)">
+<div id="demo-note" role="note" style="position:fixed;left:50%;transform:translateX(-50%);bottom:16px;white-space:nowrap;z-index:99990;display:flex;align-items:center;gap:10px;padding:9px 10px 9px 14px;border-radius:999px;background:rgba(11,20,24,.86);color:#eaf2f3;font:500 12.5px/1.2 'Inter Tight',system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 8px 30px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)">
 	<span>Fast preview of a WordPress build</span>
 	<a href="https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/mkhizerkhan208/sheerline-wordpress/main/blueprint-live.json" target="_blank" rel="noopener" style="color:#0b1418;background:#9fe3e6;padding:6px 11px;border-radius:999px;text-decoration:none;font-weight:600">Try wp-admin ↗</a>
 	<button type="button" aria-label="Hide" onclick="this.parentNode.remove()" style="all:unset;cursor:pointer;opacity:.6;padding:0 4px;font-size:15px">×</button>
 </div>
-<style>@media (max-width:600px){#demo-note{left:10px;right:10px;bottom:10px;justify-content:space-between}#demo-note>span{font-size:11.5px}}</style>
+<style>@media (max-width:600px){#demo-note{left:10px!important;right:10px;bottom:10px!important;transform:none!important;white-space:normal!important;justify-content:space-between}#demo-note>span{font-size:11.5px}}</style>
