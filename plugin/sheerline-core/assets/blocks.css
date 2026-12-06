@@ -71,10 +71,10 @@
 .sl-hero__trust li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--aqua); }
 /* The copy reads cleanly only once the glass is clean */
 .js .sl-hero.is-webgl .sl-hero__copy > * { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--ease), transform 1.2s var(--ease); }
-.js .sl-hero.is-webgl.is-wiping .sl-hero__eyebrow, .js .sl-hero.is-webgl.is-clean .sl-hero__copy > * { opacity: 1; transform: none; }
-.js .sl-hero.is-webgl.is-clean .sl-hero__title { transition-delay: .05s; }
-.js .sl-hero.is-webgl.is-clean .sl-hero__row { transition-delay: .18s; }
-.js .sl-hero.is-webgl.is-clean .sl-hero__trust { transition-delay: .3s; }
+.js .sl-hero.is-webgl:is(.is-wiping, .is-clean) .sl-hero__copy > * { opacity: 1; transform: none; }
+.js .sl-hero.is-webgl:is(.is-wiping, .is-clean) .sl-hero__title { transition-delay: .05s; }
+.js .sl-hero.is-webgl:is(.is-wiping, .is-clean) .sl-hero__row { transition-delay: .18s; }
+.js .sl-hero.is-webgl:is(.is-wiping, .is-clean) .sl-hero__trust { transition-delay: .3s; }
 .sl-hero__replay { position: absolute; z-index: 3; right: var(--gut); top: calc(var(--wp--custom--header-height, 84px) + 24px); display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; border: 0; font: inherit; font-size: 13px; font-weight: 500; color: #fff; background: rgba(11, 20, 24, .35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); cursor: pointer; }
 .sl-hero__replay[hidden] { display: none; }
 .sl-hero__replay:hover { background: rgba(11, 20, 24, .6); }

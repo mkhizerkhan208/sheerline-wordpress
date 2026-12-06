@@ -675,13 +675,13 @@ async function initGlass(root) {
 
 	// Begin the wipe once the preloader has gone (or straight away).
 	if (hero) {
-		const go = () => setTimeout(startWipe, 900);
+		const go = () => setTimeout(startWipe, 350);
 		const html = document.documentElement;
 		if (html.classList.contains('is-loaded')) go();
 		else {
 			const mo = new MutationObserver(() => { if (html.classList.contains('is-loaded')) { mo.disconnect(); go(); } });
 			mo.observe(html, { attributes: true, attributeFilter: ['class'] });
-			setTimeout(() => { if (state === 'dirty') { mo.disconnect(); startWipe(); } }, 6000);
+			setTimeout(() => { if (state === 'dirty') { mo.disconnect(); startWipe(); } }, 2600);
 		}
 	}
 
