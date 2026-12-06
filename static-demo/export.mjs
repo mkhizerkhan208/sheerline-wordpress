@@ -4,6 +4,7 @@
 // stylesheets and inline JSON reference, and rewrites absolute URLs to root-relative ones.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const BASE = (process.argv[2] || 'http://127.0.0.1:9404').replace(/\/$/, '');
 const OUT = path.resolve(process.argv[3] || 'public');
@@ -61,9 +62,8 @@ for (const sm of idx.matchAll(/<loc>([^<]+)<\/loc>/g)) {
 }
 
 // 2. Pages.
-const inject = fs.existsSync(path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), 'inject.html'))
-	? fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), 'inject.html'), 'utf8')
-	: '';
+const injFile = path.join(path.dirname(fileURLToPath(import.meta.url)), 'inject.html');
+const inject = fs.existsSync(injFile) ? fs.readFileSync(injFile, 'utf8') : '';
 fs.rmSync(OUT, { recursive: true, force: true });
 for (const p of pages) {
 	const r = await get(BASE + p);
