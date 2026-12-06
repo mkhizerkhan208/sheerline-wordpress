@@ -67,9 +67,21 @@ const inject = fs.existsSync(injFile) ? fs.readFileSync(injFile, 'utf8') : '';
 fs.rmSync(OUT, { recursive: true, force: true });
 for (const p of pages) {
 	const r = await get(BASE + p);
+	if ([301, 302, 307, 308].includes(r.status)) {
+		// Same-site redirect (e.g. a sitemap URL that WordPress canonicalises): crawl the target instead.
+		const to = new URL(r.headers.get('location') || '', BASE + p);
+		if (to.host === host && !pages.has(to.pathname)) pages.add(to.pathname);
+		continue;
+	}
 	if (r.status !== 200) { console.warn('skip', r.status, p); continue; }
 	let html = await r.text();
 	collect(html, p);
+	// Follow internal links too: archives and other pages the sitemap leaves out.
+	for (const m of html.matchAll(new RegExp(`href=["']https?://${esc(host)}(/[^"'#?]*)["']`, 'g'))) {
+		const lp = m[1];
+		if (/^\/(wp-admin|wp-login|wp-json|feed|comments|xmlrpc)|\/feed\/$|\.[a-z0-9]{2,5}$/i.test(lp) || /\/page\/\d+\/$/.test(lp)) continue;
+		pages.add(lp.endsWith('/') ? lp : lp + '/');
+	}
 	html = rewrite(html)
 		.replace(/<link rel=['"]dns-prefetch['"] href=['"]\/\/[^'"]*['"] \/>\s*/g, '')
 		.replace(/<link rel=["'](EditURI|wlwmanifest|alternate|https:\/\/api\.w\.org\/)["'][^>]*>\s*/g, '')
@@ -85,6 +97,20 @@ for (const p of pages) {
 	let html = await r.text();
 	collect(html);
 	fs.writeFileSync(path.join(OUT, '404.html'), rewrite(html).replace('</body>', inject + '</body>'));
+}
+
+// Data the Worker needs (optional build-data.mjs next to this script): saved as data.json with
+// root-relative URLs, and any images it points to are downloaded with the other assets.
+{
+	const here = path.dirname(fileURLToPath(import.meta.url));
+	const bd = path.join(here, 'build-data.mjs');
+	if (fs.existsSync(bd)) {
+		const build = (await import('file:///' + bd.replace(/\\/g, '/'))).default;
+		const txt = JSON.stringify(await build(BASE, (u) => get(u.startsWith('http') ? u : BASE + u).then((r) => r.json())), null, 1);
+		collect(txt);
+		fs.writeFileSync(path.join(here, 'data.json'), rewrite(txt));
+		console.log('data.json written');
+	}
 }
 
 // 3. Assets (CSS is scanned again for fonts and images it references).
