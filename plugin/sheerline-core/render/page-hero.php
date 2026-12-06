@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 $a   = $attributes;
-$img = sheerline_img_attr( $a, 'image', $a['demo'] ?: 'home-lake-deck.jpg' );
+$img = sheerline_img_attr( $a, 'image', $a['demo'] ?: 'home-lake-deck.webp' );
 if ( $a['rain'] && function_exists( 'wp_enqueue_script_module' ) ) {
 	wp_enqueue_script_module( 'sheerline-glass' );
 }

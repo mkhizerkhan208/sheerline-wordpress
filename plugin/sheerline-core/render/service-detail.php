@@ -20,7 +20,7 @@ if ( ! $post ) {
 	return;
 }
 $s   = sheerline_service_data( $post );
-$img = $s['image'] ? $s['image'] : sheerline_theme_img( 'hero-villa.jpg' );
+$img = $s['image'] ? $s['image'] : sheerline_theme_img( 'hero-villa.webp' );
 if ( function_exists( 'wp_enqueue_script_module' ) ) {
 	wp_enqueue_script_module( 'sheerline-glass' );
 }

@@ -1,0 +1,152 @@
+{
+ "areas": [
+  {
+   "name": "Cedar Reach",
+   "zips": [
+    "98385",
+    "98386"
+   ],
+   "extended": false,
+   "eta": "Next-day crews"
+  },
+  {
+   "name": "Marrow Bay",
+   "zips": [
+    "98387",
+    "98388"
+   ],
+   "extended": false,
+   "eta": "Next-day crews"
+  },
+  {
+   "name": "Fernhollow",
+   "zips": [
+    "98391"
+   ],
+   "extended": false,
+   "eta": "Within 2 days"
+  },
+  {
+   "name": "North Alder",
+   "zips": [
+    "98392",
+    "98393"
+   ],
+   "extended": false,
+   "eta": "Within 2 days"
+  },
+  {
+   "name": "Kettle Point",
+   "zips": [
+    "98394"
+   ],
+   "extended": false,
+   "eta": "Within 2 days"
+  },
+  {
+   "name": "Lantern Hill",
+   "zips": [
+    "98395",
+    "98396"
+   ],
+   "extended": false,
+   "eta": "Within 3 days"
+  },
+  {
+   "name": "Glass Harbor",
+   "zips": [
+    "98397"
+   ],
+   "extended": true,
+   "eta": "Within 3 days"
+  },
+  {
+   "name": "Westmoor Island",
+   "zips": [
+    "98398",
+    "98399"
+   ],
+   "extended": true,
+   "eta": "Weekly island run"
+  }
+ ],
+ "services": [
+  {
+   "id": 20,
+   "title": "Window Cleaning",
+   "from": 189,
+   "rate": 9,
+   "unit": "windows",
+   "qty": 22,
+   "min": 4,
+   "max": 120,
+   "story": true
+  },
+  {
+   "id": 21,
+   "title": "Pressure Washing",
+   "from": 219,
+   "rate": 0.28,
+   "unit": "sq ft",
+   "qty": 800,
+   "min": 200,
+   "max": 4000,
+   "story": false
+  },
+  {
+   "id": 22,
+   "title": "House Soft Wash",
+   "from": 349,
+   "rate": 0.22,
+   "unit": "sq ft siding",
+   "qty": 2200,
+   "min": 800,
+   "max": 6000,
+   "story": true
+  },
+  {
+   "id": 23,
+   "title": "Gutter Cleaning",
+   "from": 179,
+   "rate": 1.6,
+   "unit": "linear ft",
+   "qty": 160,
+   "min": 60,
+   "max": 600,
+   "story": true
+  },
+  {
+   "id": 24,
+   "title": "Roof Moss Treatment",
+   "from": 399,
+   "rate": 0.18,
+   "unit": "sq ft roof",
+   "qty": 1800,
+   "min": 800,
+   "max": 5000,
+   "story": true
+  },
+  {
+   "id": 25,
+   "title": "Deck &amp; Fence Restoration",
+   "from": 329,
+   "rate": 1.1,
+   "unit": "sq ft",
+   "qty": 400,
+   "min": 120,
+   "max": 1600,
+   "story": false
+  },
+  {
+   "id": 26,
+   "title": "Storefront &amp; Commercial",
+   "from": 159,
+   "rate": 6,
+   "unit": "panes",
+   "qty": 30,
+   "min": 10,
+   "max": 300,
+   "story": false
+  }
+ ]
+}

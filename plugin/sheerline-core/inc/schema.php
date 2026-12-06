@@ -20,7 +20,7 @@ add_action(
 			'url'       => home_url( '/' ),
 			'telephone' => $s['phone'],
 			'email'     => $s['email'],
-			'image'     => sheerline_theme_img( 'hero-villa.jpg' ),
+			'image'     => sheerline_theme_img( 'hero-villa.webp' ),
 			'priceRange'=> '$$',
 			'address'   => array(
 				'@type'           => 'PostalAddress',

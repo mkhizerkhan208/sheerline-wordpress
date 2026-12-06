@@ -80,13 +80,13 @@ h1 em, h2 em, h3 em { letter-spacing: -0.02em; }
 .wp-block-navigation__responsive-container-open svg, .wp-block-navigation__responsive-container-close svg { width: 28px; height: 28px; }
 
 /* ---------------------------------------------------------------- preloader: fogged wordmark wiped clear */
-.sl-preloader { position: fixed; inset: 0; z-index: 9999; background: var(--sl-ink); color: #fff; display: grid; place-items: center; transition: clip-path 1.1s var(--sl-ease-io); clip-path: inset(0 0 0 0); }
+.sl-preloader { position: fixed; inset: 0; z-index: 9999; background: var(--sl-ink); color: #fff; display: grid; place-items: center; transition: clip-path .85s var(--sl-ease-io); clip-path: inset(0 0 0 0); }
 .is-loaded .sl-preloader { clip-path: inset(0 0 100% 0); pointer-events: none; }
 .sl-seen .sl-preloader { display: none; }
 .sl-preloader__inner { position: relative; text-align: center; }
 .sl-preloader__word { position: relative; display: inline-block; font-size: clamp(54px, 11vw, 150px); font-weight: 500; letter-spacing: -0.05em; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .25); filter: blur(.3px); }
-.sl-preloader__clear { position: absolute; inset: 0; color: #fff; -webkit-text-stroke: 0; clip-path: inset(0 100% 0 0); animation: sl-wipe 1.6s .25s var(--sl-ease-io) forwards; }
-.sl-preloader__blade { position: absolute; top: -12%; bottom: -12%; left: 0; width: 3px; border-radius: 3px; background: linear-gradient(var(--sl-aqua), #fff, var(--sl-aqua)); box-shadow: 0 0 24px var(--sl-aqua); animation: sl-blade 1.6s .25s var(--sl-ease-io) forwards; }
+.sl-preloader__clear { position: absolute; inset: 0; color: #fff; -webkit-text-stroke: 0; clip-path: inset(0 100% 0 0); animation: sl-wipe .95s .08s var(--sl-ease-io) forwards; }
+.sl-preloader__blade { position: absolute; top: -12%; bottom: -12%; left: 0; width: 3px; border-radius: 3px; background: linear-gradient(var(--sl-aqua), #fff, var(--sl-aqua)); box-shadow: 0 0 24px var(--sl-aqua); animation: sl-blade .95s .08s var(--sl-ease-io) forwards; }
 .sl-preloader__count { display: block; margin-top: 22px; font-size: 13px; letter-spacing: .2em; opacity: .55; font-variant-numeric: tabular-nums; }
 @keyframes sl-wipe { to { clip-path: inset(0 0 0 0); } }
 @keyframes sl-blade { from { left: 0; } to { left: 100%; opacity: .2; } }

@@ -10,12 +10,12 @@ defined( 'ABSPATH' ) || exit;
 
 $a     = $attributes;
 $pairs = array(
-	array( 'home-craftsman.jpg', 'tex-stains.jpg', __( 'Siding soft wash', 'sheerline-core' ), __( 'Two-storey craftsman · Fernhollow', 'sheerline-core' ), 'siding' ),
-	array( 'deck-forest.jpg', 'tex-lichen.jpg', __( 'Deck restoration', 'sheerline-core' ), __( 'Cedar wrap-around deck · Kettle Point', 'sheerline-core' ), 'moss' ),
-	array( 'home-stone-drive.jpg', 'tex-stains.jpg', __( 'Driveway & walks', 'sheerline-core' ), __( 'Stamped concrete · Lantern Hill', 'sheerline-core' ), 'stain' ),
-	array( 'view-lake.jpg', 'tex-grime.jpg', __( 'Window cleaning', 'sheerline-core' ), __( 'Lakeside picture window · Marrow Bay', 'sheerline-core' ), 'glass' ),
-	array( 'home-porch-wood.jpg', 'tex-lichen.jpg', __( 'Porch & entry', 'sheerline-core' ), __( 'Covered porch · North Alder', 'sheerline-core' ), 'moss' ),
-	array( 'home-blue-deck.jpg', 'tex-stains.jpg', __( 'Whole-house wash', 'sheerline-core' ), __( 'Lap siding & deck · Glass Harbor', 'sheerline-core' ), 'siding' ),
+	array( 'home-craftsman.webp', 'tex-stains.webp', __( 'Siding soft wash', 'sheerline-core' ), __( 'Two-storey craftsman · Fernhollow', 'sheerline-core' ), 'siding' ),
+	array( 'deck-forest.webp', 'tex-lichen.webp', __( 'Deck restoration', 'sheerline-core' ), __( 'Cedar wrap-around deck · Kettle Point', 'sheerline-core' ), 'moss' ),
+	array( 'home-stone-drive.webp', 'tex-stains.webp', __( 'Driveway & walks', 'sheerline-core' ), __( 'Stamped concrete · Lantern Hill', 'sheerline-core' ), 'stain' ),
+	array( 'view-lake.webp', 'tex-grime.webp', __( 'Window cleaning', 'sheerline-core' ), __( 'Lakeside picture window · Marrow Bay', 'sheerline-core' ), 'glass' ),
+	array( 'home-porch-wood.webp', 'tex-lichen.webp', __( 'Porch & entry', 'sheerline-core' ), __( 'Covered porch · North Alder', 'sheerline-core' ), 'moss' ),
+	array( 'home-blue-deck.webp', 'tex-stains.webp', __( 'Whole-house wash', 'sheerline-core' ), __( 'Lap siding & deck · Glass Harbor', 'sheerline-core' ), 'siding' ),
 );
 $pairs = array_slice( $pairs, 0, max( 1, min( 6, (int) $a['count'] ) ) );
 ?>

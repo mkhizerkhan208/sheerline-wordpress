@@ -1,0 +1,18 @@
+// Fast static preview of the Sheerline WordPress build, served by Cloudflare.
+// Build: node export.mjs http://127.0.0.1:9404 public   (with the Playground server running)
+// Deploy: npx wrangler deploy
+{
+  "name": "sheerline-demo",
+  "compatibility_date": "2026-11-01",
+  "main": "worker.js",
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/wp-json/*"]
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [{ "pattern": "sheerline.axelinksystems.com", "custom_domain": true }]
+}

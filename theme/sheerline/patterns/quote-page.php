@@ -9,7 +9,7 @@
 defined( 'ABSPATH' ) || exit;
 $img = static fn( $f ) => esc_url( get_theme_file_uri( 'assets/img/' . $f ) );
 ?>
-<!-- wp:sheerline/page-hero {"align": "full", "eyebrow": "Instant quote", "heading": "Your price, before we arrive.", "text": "Four quick steps. A live estimate the whole way. We confirm by text within one business hour.", "demo": "view-dark-room.jpg"} /-->
+<!-- wp:sheerline/page-hero {"align": "full", "eyebrow": "Instant quote", "heading": "Your price, before we arrive.", "text": "Four quick steps. A live estimate the whole way. We confirm by text within one business hour.", "demo": "view-dark-room.webp"} /-->
 <!-- wp:group {"align":"full","className":"sl-sec sl-sec--quote","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","wideSize":"1440px"}} -->
 <div class="wp-block-group alignfull sl-sec sl-sec--quote" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:sheerline/quote {"align":"wide"} /-->

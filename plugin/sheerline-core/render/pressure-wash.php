@@ -15,14 +15,14 @@ if ( function_exists( 'wp_enqueue_script_module' ) ) {
 	wp_enqueue_script_module( 'sheerline-washer' );
 }
 $surfaces = array(
-	array( 'key' => 'deck', 'label' => __( 'Cedar deck', 'sheerline-core' ), 'img' => sheerline_theme_img( 'surface-deck.jpg' ), 'psi' => '1,200', 'tip' => '40°', 'note' => __( 'Low pressure, with the grain', 'sheerline-core' ) ),
-	array( 'key' => 'concrete', 'label' => __( 'Concrete drive', 'sheerline-core' ), 'img' => sheerline_theme_img( 'surface-concrete.jpg' ), 'psi' => '3,000', 'tip' => '25°', 'note' => __( 'Rotary surface cleaner + hot rinse', 'sheerline-core' ) ),
-	array( 'key' => 'stone', 'label' => __( 'Stone patio', 'sheerline-core' ), 'img' => sheerline_theme_img( 'surface-stone.jpg' ), 'psi' => '2,200', 'tip' => '25°', 'note' => __( 'Joint-safe, then re-sanded', 'sheerline-core' ) ),
+	array( 'key' => 'deck', 'label' => __( 'Cedar deck', 'sheerline-core' ), 'img' => sheerline_theme_img( 'surface-deck.webp' ), 'psi' => '1,200', 'tip' => '40°', 'note' => __( 'Low pressure, with the grain', 'sheerline-core' ) ),
+	array( 'key' => 'concrete', 'label' => __( 'Concrete drive', 'sheerline-core' ), 'img' => sheerline_theme_img( 'surface-concrete.webp' ), 'psi' => '3,000', 'tip' => '25°', 'note' => __( 'Rotary surface cleaner + hot rinse', 'sheerline-core' ) ),
+	array( 'key' => 'stone', 'label' => __( 'Stone patio', 'sheerline-core' ), 'img' => sheerline_theme_img( 'surface-stone.webp' ), 'psi' => '2,200', 'tip' => '25°', 'note' => __( 'Joint-safe, then re-sanded', 'sheerline-core' ) ),
 );
 $tex = array(
-	'lichen' => sheerline_theme_img( 'tex-lichen.jpg' ),
-	'stains' => sheerline_theme_img( 'tex-stains.jpg' ),
-	'grime'  => sheerline_theme_img( 'tex-grime.jpg' ),
+	'lichen' => sheerline_theme_img( 'tex-lichen.webp' ),
+	'stains' => sheerline_theme_img( 'tex-stains.webp' ),
+	'grime'  => sheerline_theme_img( 'tex-grime.webp' ),
 );
 ?>
 <section <?php echo sheerline_wrapper( 'sl-wash', array( 'data-sl-wash' => wp_json_encode( array( 'surfaces' => $surfaces, 'tex' => $tex ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>

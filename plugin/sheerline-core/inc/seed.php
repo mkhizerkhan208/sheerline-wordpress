@@ -23,7 +23,7 @@ function sheerline_seed_image( string $file, string $alt ): int {
 	}
 	$id = wp_insert_attachment(
 		array(
-			'post_mime_type' => 'image/jpeg',
+			'post_mime_type' => wp_check_filetype( $upload['file'] )['type'] ?: 'image/jpeg',
 			'post_title'     => $alt,
 			'post_status'    => 'inherit',
 		),
@@ -70,22 +70,22 @@ function sheerline_seed_demo(): void {
 	add_filter( 'intermediate_image_sizes_advanced', 'sheerline_seed_sizes' );
 
 	$alts = array(
-		'window-squeegee.jpg'   => 'A window cleaner squeegeeing a storefront window',
-		'wash-driveway.jpg'     => 'A man pressure washing a driveway on a sunny day',
-		'home-craftsman.jpg'    => 'A grey two-storey house with dormer windows and a green lawn',
-		'gutter-dirty.jpg'      => 'Gutters full of debris along a roof edge against a blue sky',
-		'roof-moss.jpg'         => 'Weathered wooden roof shingles with moss',
-		'deck-forest.jpg'       => 'A cedar wrap-around deck beside tall evergreen trees',
-		'window-lift.jpg'       => 'Window cleaners on a lift washing a tall glass facade',
-		'wash-street.jpg'       => 'A worker in hi-vis cleaning paving with a pressure washer',
-		'window-rope.jpg'       => 'A rope-access window cleaner on a glass building',
-		'home-porch.jpg'        => 'A white house with a covered porch and black front door',
-		'home-lake-deck.jpg'    => 'A modern house with a wooden deck and glass railing above a lake',
-		'home-pool.jpg'         => 'A white house with a backyard swimming pool',
-		'home-modern-white.jpg' => 'A modern white house with glass garage doors',
-		'home-stone-dusk.jpg'   => 'A modern stone house glowing at dusk',
-		'view-dark-room.jpg'    => 'A dark living room with a large window onto trees',
-		'home-courtyard.jpg'    => 'A modern courtyard house with a pool and lawn',
+		'window-squeegee.webp'   => 'A window cleaner squeegeeing a storefront window',
+		'wash-driveway.webp'     => 'A man pressure washing a driveway on a sunny day',
+		'home-craftsman.webp'    => 'A grey two-storey house with dormer windows and a green lawn',
+		'gutter-dirty.webp'      => 'Gutters full of debris along a roof edge against a blue sky',
+		'roof-moss.webp'         => 'Weathered wooden roof shingles with moss',
+		'deck-forest.webp'       => 'A cedar wrap-around deck beside tall evergreen trees',
+		'window-lift.webp'       => 'Window cleaners on a lift washing a tall glass facade',
+		'wash-street.webp'       => 'A worker in hi-vis cleaning paving with a pressure washer',
+		'window-rope.webp'       => 'A rope-access window cleaner on a glass building',
+		'home-porch.webp'        => 'A white house with a covered porch and black front door',
+		'home-lake-deck.webp'    => 'A modern house with a wooden deck and glass railing above a lake',
+		'home-pool.webp'         => 'A white house with a backyard swimming pool',
+		'home-modern-white.webp' => 'A modern white house with glass garage doors',
+		'home-stone-dusk.webp'   => 'A modern stone house glowing at dusk',
+		'view-dark-room.webp'    => 'A dark living room with a large window onto trees',
+		'home-courtyard.webp'    => 'A modern courtyard house with a pool and lawn',
 	);
 	$img = array();
 	foreach ( $alts as $file => $alt ) {
@@ -94,25 +94,25 @@ function sheerline_seed_demo(): void {
 
 	// title, slug, tagline, icon, from, rate, unit, qty, min, max, step, story, duration, image, includes, excerpt, content
 	$services = array(
-		array( 'Window Cleaning', 'window-cleaning', 'Hand-squeegeed glass, inside and out — streak-free or we come back.', 'glass', 189, 9, 'windows', 22, 4, 120, 1, 1, '2–4 hours', 'window-squeegee.jpg',
+		array( 'Window Cleaning', 'window-cleaning', 'Hand-squeegeed glass, inside and out — streak-free or we come back.', 'glass', 189, 9, 'windows', 22, 4, 120, 1, 1, '2–4 hours', 'window-squeegee.webp',
 			"Every pane hand-squeegeed, inside and out\nScreens brushed and rinsed\nTracks, sills and frames detailed\nPure-water rinse on the frames, so no spotting\nDrop cloths and shoe covers indoors\n48-hour rain guarantee",
 			'Hand-squeegeed glass inside and out, screens washed, tracks and sills detailed.' ),
-		array( 'Pressure Washing', 'pressure-washing', 'Driveways, walks and patios lifted back to the colour they were poured.', 'jet', 219, 0.28, 'sq ft', 800, 200, 4000, 50, 0, '2–3 hours', 'wash-driveway.jpg',
+		array( 'Pressure Washing', 'pressure-washing', 'Driveways, walks and patios lifted back to the colour they were poured.', 'jet', 219, 0.28, 'sq ft', 800, 200, 4000, 50, 0, '2–3 hours', 'wash-driveway.webp',
 			"Pre-treatment for oil, rust and organic stains\nRotary surface cleaner — no striping\n3,000 PSI with a hot-water rinse\nEdges, steps and joints detailed by wand\nRunoff steered to the drain, not the lawn",
 			'Rotary surface cleaning for driveways, walks and patios, with a hot-water rinse.' ),
-		array( 'House Soft Wash', 'house-soft-wash', 'Low-pressure siding wash that kills algae at the root — safe for paint.', 'house', 349, 0.22, 'sq ft siding', 2200, 800, 6000, 100, 1, '3–5 hours', 'home-craftsman.jpg',
+		array( 'House Soft Wash', 'house-soft-wash', 'Low-pressure siding wash that kills algae at the root — safe for paint.', 'house', 349, 0.22, 'sq ft siding', 2200, 800, 6000, 100, 1, '3–5 hours', 'home-craftsman.webp',
 			"Biodegradable soft-wash solution, mixed for your siding\nLow pressure — safe on paint, vinyl and cedar\nSoffits, fascia and trim included\nPlants pre-wet and rinsed after\nWindows rinsed down after the wash",
 			'Low-pressure soft washing for vinyl, cedar and painted siding.' ),
-		array( 'Gutter Cleaning', 'gutter-cleaning', 'Cleared by hand, flushed, and checked for leaks — debris bagged and gone.', 'gutter', 179, 1.6, 'linear ft', 160, 60, 600, 10, 1, '1–2 hours', 'gutter-dirty.jpg',
+		array( 'Gutter Cleaning', 'gutter-cleaning', 'Cleared by hand, flushed, and checked for leaks — debris bagged and gone.', 'gutter', 179, 1.6, 'linear ft', 160, 60, 600, 10, 1, '1–2 hours', 'gutter-dirty.webp',
 			"Gutters cleared by hand and bagged\nDownspouts flushed and tested\nBefore and after photos sent to you\nLoose hangers re-secured\nRoof edge blown clean",
 			'Gutters cleared by hand, downspouts flushed, before and after photos.' ),
-		array( 'Roof Moss Treatment', 'roof-moss-treatment', 'Moss removed without pressure, then treated so it doesn’t come back.', 'roof', 399, 0.18, 'sq ft roof', 1800, 800, 5000, 100, 1, '3–4 hours', 'roof-moss.jpg',
+		array( 'Roof Moss Treatment', 'roof-moss-treatment', 'Moss removed without pressure, then treated so it doesn’t come back.', 'roof', 399, 0.18, 'sq ft roof', 1800, 800, 5000, 100, 1, '3–4 hours', 'roof-moss.webp',
 			"Hand and brush moss removal — never a pressure washer\nZinc-based treatment against regrowth\nGutters cleared of what comes down\nRoof condition notes and photos\nOne-year regrowth check",
 			'Gentle moss removal and a zinc-based treatment for asphalt and cedar roofs.' ),
-		array( 'Deck & Fence Restoration', 'deck-restoration', 'Grey, slippery boards brought back to bare cedar — and sealed if you like.', 'deck', 329, 1.1, 'sq ft', 400, 120, 1600, 20, 0, '4–6 hours', 'deck-forest.jpg',
+		array( 'Deck & Fence Restoration', 'deck-restoration', 'Grey, slippery boards brought back to bare cedar — and sealed if you like.', 'deck', 329, 1.1, 'sq ft', 400, 120, 1600, 20, 0, '4–6 hours', 'deck-forest.webp',
 			"Low-pressure wash with the grain\nWood brightener to restore colour\nRailings, stairs and skirting included\nOptional penetrating sealer (quoted on site)\nFurniture moved and returned",
 			'Deck and fence washing, brightening and optional sealing.' ),
-		array( 'Storefront & Commercial', 'storefront', 'Recurring glass and entry cleaning for shops, offices and clinics.', 'store', 159, 6, 'panes', 30, 10, 300, 5, 0, 'Before opening', 'window-lift.jpg',
+		array( 'Storefront & Commercial', 'storefront', 'Recurring glass and entry cleaning for shops, offices and clinics.', 'store', 159, 6, 'panes', 30, 10, 300, 5, 0, 'Before opening', 'window-lift.webp',
 			"Early-morning visits, before you open\nGlass, doors and frames\nEntry and sidewalk rinse\nWeekly, fortnightly or monthly schedules\nCertificate of insurance on request",
 			'Recurring storefront glass and entry cleaning before opening hours.' ),
 	);
@@ -199,9 +199,9 @@ function sheerline_seed_demo(): void {
 
 	// Journal.
 	$posts = array(
-		array( 'Why we never pressure-wash a roof', 'roof-moss.jpg', 'Know-how', 'Blasting moss off shingles strips the granules that protect them. Here is what we do instead, and why roofers send customers to us.' ),
-		array( 'The 48-hour rain guarantee, explained', 'window-squeegee.jpg', 'Our promise', 'Clean glass and a wet forecast: what the guarantee covers, why we can offer it, and how to claim it in one text.' ),
-		array( 'Spring checklist for Pacific Northwest homes', 'home-craftsman.jpg', 'Seasonal', 'Moss, mildew and a winter of needles in the gutters — the five jobs worth doing before summer, in the right order.' ),
+		array( 'Why we never pressure-wash a roof', 'roof-moss.webp', 'Know-how', 'Blasting moss off shingles strips the granules that protect them. Here is what we do instead, and why roofers send customers to us.' ),
+		array( 'The 48-hour rain guarantee, explained', 'window-squeegee.webp', 'Our promise', 'Clean glass and a wet forecast: what the guarantee covers, why we can offer it, and how to claim it in one text.' ),
+		array( 'Spring checklist for Pacific Northwest homes', 'home-craftsman.webp', 'Seasonal', 'Moss, mildew and a winter of needles in the gutters — the five jobs worth doing before summer, in the right order.' ),
 	);
 	foreach ( $posts as $p ) {
 		$pid = sheerline_seed_post(

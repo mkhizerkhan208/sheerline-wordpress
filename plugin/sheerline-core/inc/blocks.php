@@ -10,8 +10,8 @@ add_action( 'init', 'sheerline_register_blocks' );
 
 function sheerline_register_blocks(): void {
 	$v = SHEERLINE_CORE_VERSION;
-	wp_register_style( 'sheerline-leaflet', 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css', array(), '1.9.4' );
-	wp_register_script( 'sheerline-leaflet', 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js', array(), '1.9.4', true );
+	wp_register_style( 'sheerline-leaflet', SHEERLINE_CORE_URL . 'assets/vendor/leaflet/leaflet.css', array(), '1.9.4' );
+	wp_register_script( 'sheerline-leaflet', SHEERLINE_CORE_URL . 'assets/vendor/leaflet/leaflet.js', array(), '1.9.4', true );
 	wp_register_style( 'sheerline-blocks', SHEERLINE_CORE_URL . 'assets/blocks.css', array(), $v );
 	wp_register_script( 'sheerline-blocks-view', SHEERLINE_CORE_URL . 'assets/blocks-view.js', array(), $v, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	$s = sheerline_settings();
@@ -50,7 +50,7 @@ function sheerline_register_blocks(): void {
 	// ES modules (WP 6.5+ Script Modules API): Three.js from a CDN, mapped through WordPress's import map.
 	if ( function_exists( 'wp_register_script_module' ) ) {
 		$three = 'https://cdn.jsdelivr.net/npm/three@0.169.0/';
-		wp_register_script_module( 'three', $three . 'build/three.module.js', array(), '0.169.0' );
+		wp_register_script_module( 'three', $three . 'build/three.module.min.js', array(), '0.169.0' );
 		wp_register_script_module( 'three/addons/environments/RoomEnvironment.js', $three . 'examples/jsm/environments/RoomEnvironment.js', array( 'three' ), '0.169.0' );
 		wp_register_script_module( 'sheerline-glass', SHEERLINE_CORE_URL . 'assets/glass.js', array( 'three', 'three/addons/environments/RoomEnvironment.js' ), $v );
 		wp_register_script_module( 'sheerline-washer', SHEERLINE_CORE_URL . 'assets/washer.js', array( 'three', 'three/addons/environments/RoomEnvironment.js' ), $v );
@@ -88,7 +88,7 @@ function sheerline_register_blocks(): void {
 				'heading' => $str( 'Page title' ),
 				'text'    => $str( '' ),
 				'image'   => $str( '' ),
-				'demo'    => $str( 'home-lake-deck.jpg' ),
+				'demo'    => $str( 'home-lake-deck.webp' ),
 				'rain'    => array( 'type' => 'boolean', 'default' => true ),
 				'align'   => $str( 'full' ),
 			),

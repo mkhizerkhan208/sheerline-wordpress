@@ -11,22 +11,23 @@ add_action(
 	'after_setup_theme',
 	static function () {
 		add_theme_support( 'editor-styles' );
-		add_editor_style( array( sheerline_fonts_url(), 'assets/css/main.css' ) );
+		add_editor_style( array( 'assets/css/fonts.css', 'assets/css/main.css' ) );
 		add_theme_support( 'responsive-embeds' );
 		add_theme_support( 'post-thumbnails' );
 		remove_theme_support( 'core-block-patterns' );
 	}
 );
 
+// Fonts are self-hosted (assets/fonts), so the first paint does not wait on another server.
 function sheerline_fonts_url(): string {
-	return 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..700&display=swap';
+	return get_theme_file_uri( 'assets/css/fonts.css' );
 }
 
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
 		$v = SHEERLINE_THEME_VERSION;
-		wp_enqueue_style( 'sheerline-fonts', sheerline_fonts_url(), array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters
+		wp_enqueue_style( 'sheerline-fonts', sheerline_fonts_url(), array(), $v );
 		wp_enqueue_style( 'sheerline', get_theme_file_uri( 'assets/css/main.css' ), array(), $v );
 		wp_register_script( 'gsap', 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js', array(), '3.12.5', array( 'in_footer' => true ) );
 		wp_register_script( 'gsap-scrolltrigger', 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js', array( 'gsap' ), '3.12.5', array( 'in_footer' => true ) );
@@ -38,7 +39,10 @@ add_action(
 add_action(
 	'wp_head',
 	static function () {
-		echo '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://cdn.jsdelivr.net">' . "\n";
+		foreach ( array( 'inter-tight-normal-latin', 'instrument-serif-normal-latin' ) as $font ) {
+			echo '<link rel="preload" href="' . esc_url( get_theme_file_uri( "assets/fonts/$font.woff2" ) ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+		}
+		echo '<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>' . "\n";
 		echo '<meta name="theme-color" content="#0b1418">' . "\n";
 		echo '<link rel="icon" href="' . esc_url( get_theme_file_uri( 'assets/img/favicon.svg' ) ) . '" type="image/svg+xml">' . "\n";
 		// Decide before first paint whether the preloader runs (first visit of the session only).

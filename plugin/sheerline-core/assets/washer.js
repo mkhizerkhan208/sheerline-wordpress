@@ -588,7 +588,11 @@ function boot() {
 		let cfg;
 		try { cfg = JSON.parse(root.dataset.slWash); } catch (e) { return; }
 		if (reduced || !webglOK()) { staticMode(root, cfg); return; }
-		initWasher(root, cfg).catch((e) => { console.warn('[sheerline] washer fallback', e); root.classList.remove('is-webgl'); staticMode(root, cfg); });
+		const start = () => initWasher(root, cfg).catch((e) => { console.warn('[sheerline] washer fallback', e); root.classList.remove('is-webgl'); staticMode(root, cfg); });
+		// Build the scene (and fetch its textures) only when the section is getting close, so the first view loads fast.
+		if (!('IntersectionObserver' in window)) { start(); return; }
+		const io = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '600px 0px' });
+		io.observe(root);
 	});
 }
 

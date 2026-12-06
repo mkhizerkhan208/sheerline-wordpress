@@ -9,7 +9,7 @@
 defined( 'ABSPATH' ) || exit;
 $img = static fn( $f ) => esc_url( get_theme_file_uri( 'assets/img/' . $f ) );
 ?>
-<!-- wp:sheerline/page-hero {"align": "full", "eyebrow": "About", "heading": "Small crews. Careful hands.", "text": "Sheerline started with one ladder, one squeegee and a lot of moss. (A fictional company — this is demo copy.)", "demo": "home-stone-dusk.jpg"} /-->
+<!-- wp:sheerline/page-hero {"align": "full", "eyebrow": "About", "heading": "Small crews. Careful hands.", "text": "Sheerline started with one ladder, one squeegee and a lot of moss. (A fictional company — this is demo copy.)", "demo": "home-stone-dusk.webp"} /-->
 <!-- wp:group {"align":"full","className":"sl-sec sl-about","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","wideSize":"1440px"}} -->
 <div class="wp-block-group alignfull sl-sec sl-about" style="padding-top:var(--wp--preset--spacing--60);padding-bottom:var(--wp--preset--spacing--60)">
 	<!-- wp:columns {"align":"wide","className":"sl-about__cols"} -->
@@ -25,7 +25,7 @@ $img = static fn( $f ) => esc_url( get_theme_file_uri( 'assets/img/' . $f ) );
 		<!-- wp:column {"width":"45%"} -->
 		<div class="wp-block-column" style="flex-basis:45%">
 			<!-- wp:image {"sizeSlug":"large","linkDestination":"none","className":"is-style-parallax sl-about__img"} -->
-			<figure class="wp-block-image size-large is-style-parallax sl-about__img"><img src="<?php echo $img( 'window-rope.jpg' ); ?>" alt="A rope-access window cleaner on a glass building"/></figure>
+			<figure class="wp-block-image size-large is-style-parallax sl-about__img"><img src="<?php echo $img( 'window-rope.webp' ); ?>" alt="A rope-access window cleaner on a glass building"/></figure>
 			<!-- /wp:image -->
 		</div>
 		<!-- /wp:column -->

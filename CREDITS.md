@@ -61,8 +61,8 @@ No video is used. These are all written for this project in GLSL, JavaScript and
 - [GSAP 3.12](https://gsap.com) + ScrollTrigger: standard GSAP license (free)
 - [Lenis 1.1](https://github.com/darkroomengineering/lenis): MIT
 - [Three.js r169](https://threejs.org) + RoomEnvironment: MIT
-- [Leaflet 1.9](https://leafletjs.com): BSD-2-Clause. Map data © OpenStreetMap contributors (ODbL)
+- [Leaflet 1.9](https://leafletjs.com): BSD-2-Clause, bundled in `plugin/sheerline-core/assets/vendor/leaflet`. Map data © OpenStreetMap contributors (ODbL)
 
 ## Fonts
 
-[Inter Tight](https://fonts.google.com/specimen/Inter+Tight) and [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif). Both are under the SIL Open Font License and served by Google Fonts.
+[Inter Tight](https://fonts.google.com/specimen/Inter+Tight) and [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif). Both are under the SIL Open Font License. They are self-hosted in `theme/sheerline/assets/fonts` (Latin and Latin Extended subsets).

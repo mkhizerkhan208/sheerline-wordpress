@@ -2,7 +2,9 @@
 
 A website for a window, pressure-washing, gutter and roof-moss company. It is built as a **custom WordPress block theme and companion plugin**, written from scratch with no page builder and no premium plugins. It is a showcase by [Axelink Systems](https://axelinksystems.com). *Sheerline, its crews, Cedar Reach and the other towns are fictional.*
 
-▶ **[Open the live demo](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/mkhizerkhan208/sheerline-wordpress/main/blueprint-live.json)**. The whole site runs in your browser through WordPress Playground, wp-admin included. The first load takes 1–2 minutes while WordPress boots and imports the demo content.
+▶ **[Open the live site](https://sheerline.axelinksystems.com/)**. It opens instantly: a static snapshot of the WordPress front end served from Cloudflare's edge, with the instant quote, calendar and crew capacity answered by a small Worker (`static-demo/`).
+
+▶ **[Try it with wp-admin](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/mkhizerkhan208/sheerline-wordpress/main/blueprint-live.json)**. The whole WordPress site runs in your browser through WordPress Playground, wp-admin included. The first load takes 1–2 minutes while WordPress boots and imports the demo content.
 
 ## What's inside
 
@@ -55,6 +57,12 @@ A website for a window, pressure-washing, gutter and roof-moss company. It is bu
 - **REST API** (`sheerline/v1`): `services`, `areas`, `area`, `calendar`, `slots`, `estimate`, `requests`, plus a staff-only `admin/requests/{id}`.
 - **12 dynamic blocks**, all editable in the Site Editor with live previews. `HomeAndConstructionBusiness` JSON-LD.
 
+### Performance
+- Fonts, Leaflet and all images are served from the site itself (no font or CSS requests to other servers before first paint). The two main fonts are preloaded.
+- Images are WebP. WordPress builds responsive sizes for the media library.
+- Three.js loads as a minified ES module. The pressure-wash scene and its textures only load when the section gets close.
+- The first-visit preloader is short (about one second) and never holds the page longer than 2.2 s.
+
 ### Theme (Sheerline)
 Full Site Editing block theme:
 - `theme.json` tokens: an ink, glass, mist and aqua palette, with Inter Tight and Instrument Serif.
@@ -71,7 +79,11 @@ npx @wp-playground/cli server --port 9404 \
   --blueprint blueprint.json --login
 ```
 
-Then open http://127.0.0.1:9404. To install on a normal WordPress site:
+Then open http://127.0.0.1:9404.
+
+To rebuild the instant static preview (with the server above running): `cd static-demo`, `node export.mjs http://127.0.0.1:9404 public`, `npx wrangler deploy`.
+
+To install on a normal WordPress site:
 
 1. Upload `plugin/sheerline-core` and `theme/sheerline` (zips are in `dist/`).
 2. Activate both.

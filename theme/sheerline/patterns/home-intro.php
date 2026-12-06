@@ -22,7 +22,7 @@ $img = static fn( $f ) => esc_url( get_theme_file_uri( 'assets/img/' . $f ) );
 		<!-- wp:column {"width":"40%"} -->
 		<div class="wp-block-column" style="flex-basis:40%">
 			<!-- wp:image {"sizeSlug":"large","linkDestination":"none","className":"is-style-parallax sl-intro__img"} -->
-			<figure class="wp-block-image size-large is-style-parallax sl-intro__img"><img src="<?php echo $img( 'window-squeegee.jpg' ); ?>" alt="A window cleaner squeegeeing a storefront window"/></figure>
+			<figure class="wp-block-image size-large is-style-parallax sl-intro__img"><img src="<?php echo $img( 'window-squeegee.webp' ); ?>" alt="A window cleaner squeegeeing a storefront window"/></figure>
 			<!-- /wp:image -->
 		</div>
 		<!-- /wp:column -->

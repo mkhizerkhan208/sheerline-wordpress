@@ -11,14 +11,14 @@
 defined( 'ABSPATH' ) || exit;
 
 $a   = $attributes;
-$img = sheerline_img_attr( $a, 'image', 'hero-villa.jpg' );
+$img = sheerline_img_attr( $a, 'image', 'hero-villa.webp' );
 if ( function_exists( 'wp_enqueue_script_module' ) ) {
 	wp_enqueue_script_module( 'sheerline-glass' );
 }
 $tex = array(
 	'image' => $img,
-	'grime' => esc_url( sheerline_theme_img( 'tex-grime.jpg' ) ),
-	'dust'  => esc_url( sheerline_theme_img( 'tex-dust.jpg' ) ),
+	'grime' => esc_url( sheerline_theme_img( 'tex-grime.webp' ) ),
+	'dust'  => esc_url( sheerline_theme_img( 'tex-dust.webp' ) ),
 );
 ?>
 <section <?php echo sheerline_wrapper( 'sl-hero', array( 'data-sl-glass' => 'hero', 'data-tex' => wp_json_encode( $tex ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
