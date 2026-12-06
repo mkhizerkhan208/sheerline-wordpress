@@ -180,3 +180,12 @@ h1 em, h2 em, h3 em { letter-spacing: -0.02em; }
 	.sl-line > span { transform: none; }
 	.is-style-parallax img { transform: none; }
 }
+
+/* Single service: align the written content with the left edge used by the facts row and "What's included" card */
+.sl-service > .sl-service__content { max-width: none !important; margin-left: calc(var(--wp--style--root--padding-left, 0px) * -1) !important; margin-right: calc(var(--wp--style--root--padding-right, 0px) * -1) !important; padding-inline: 0 !important; }
+.sl-service__content > .wp-block-post-content { --gut: clamp(20px, 4vw, 56px); --edge: max(var(--gut), calc((100% - 1440px) / 2 + var(--gut))); max-width: none !important; margin-inline: 0 !important; padding-inline: 0 !important; }
+.sl-service__content > .wp-block-post-content > * { max-width: 760px !important; margin-left: var(--edge) !important; margin-right: var(--gut) !important; }
+.sl-service > .sl-service__content { padding-top: 0 !important; padding-bottom: clamp(70px, 9vw, 130px) !important; }
+.sl-service__content > .wp-block-post-content > h2:first-child { margin-top: clamp(56px, 6vw, 90px) !important; }
+.sl-service__content > .wp-block-post-content > h2 { font-size: clamp(30px, 3.4vw, 48px); letter-spacing: -0.04em; font-weight: 500; margin-bottom: 18px; }
+.sl-service__content > .wp-block-post-content > p { color: var(--wp--preset--color--steel, #4a5a62); font-size: 17px; line-height: 1.65; }
